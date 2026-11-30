@@ -1,0 +1,656 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100c24">
+<title>JAVA GAMES | Videogames Retrô</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#100c24;
+  --card:#1d1737;
+  --purple:#8b5cf6;
+  --cyan:#00e5ff;
+  --yellow:#f5c542;
+  --pink:#ff3cac;
+  --muted:#c8bfdc;
+}
+
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {background:var(--bg);color:white;font-family:Inter,sans-serif}
+
+header {
+  background:#17102d;
+  padding:18px 7%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:18px;
+  border-bottom:2px solid var(--purple);
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+
+.logo {
+  font-family:'Press Start 2P';
+  font-size:14px;
+  line-height:1.8;
+  color:var(--yellow);
+  text-shadow:0 0 12px var(--yellow);
+}
+
+.logo span {color:var(--cyan)}
+
+nav {display:flex;gap:18px;flex-wrap:wrap}
+nav a {color:white;text-decoration:none;font-size:13px;font-weight:bold}
+nav a:hover {color:var(--cyan)}
+
+.hero {
+  min-height:550px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:70px 8%;
+  background:
+    linear-gradient(#100c24bb,#100c24ee),
+    url('https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=1600&auto=format&fit=crop&q=85')
+    center/cover;
+}
+
+.hero-content {max-width:850px}
+.tag {color:var(--yellow);letter-spacing:4px;font-weight:bold;margin-bottom:25px;font-size:12px}
+
+.hero h1 {
+  font-family:'Press Start 2P';
+  color:var(--cyan);
+  font-size:clamp(24px,5vw,45px);
+  line-height:1.8;
+  text-shadow:0 0 20px var(--cyan);
+}
+
+.hero h1 span {color:var(--yellow)}
+.hero p {color:var(--muted);font-size:17px;line-height:1.8;margin:20px 0 30px}
+
+.btn {
+  display:inline-block;
+  padding:14px 22px;
+  border:0;
+  border-radius:7px;
+  background:var(--purple);
+  color:white;
+  font-weight:800;
+  cursor:pointer;
+  text-decoration:none;
+  transition:.3s;
+  text-align:center;
+}
+
+.btn:hover {background:var(--pink);transform:translateY(-3px)}
+.btn-yellow {background:var(--yellow);color:#17102d}
+.btn-cyan {background:#087f96}
+
+section {padding:65px 7%}
+
+.section-title {
+  font-family:'Press Start 2P';
+  font-size:clamp(15px,3vw,22px);
+  color:var(--cyan);
+  text-align:center;
+  margin-bottom:35px;
+  line-height:1.9;
+}
+
+.about {
+  max-width:850px;
+  margin:auto;
+  text-align:center;
+  color:var(--muted);
+  line-height:1.9;
+}
+
+.categories {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:15px;
+  margin-bottom:40px;
+}
+
+.category {
+  background:var(--card);
+  color:white;
+  border:1px solid #49366a;
+  border-radius:12px;
+  padding:20px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.category span {display:block;font-size:35px;margin-bottom:10px}
+.category.active,.category:hover {border-color:var(--cyan);color:var(--cyan)}
+
+.products {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:24px;
+}
+
+.product {
+  background:var(--card);
+  border:1px solid #49366a;
+  border-radius:13px;
+  overflow:hidden;
+  transition:.3s;
+}
+
+.product:hover {
+  transform:translateY(-6px);
+  box-shadow:0 0 20px #8b5cf655;
+}
+
+.product img {
+  width:100%;
+  height:205px;
+  object-fit:cover;
+  display:block;
+  background:#29213d;
+}
+
+.product-info {padding:18px}
+.product h3 {margin-bottom:10px}
+.description {font-size:13px;color:var(--muted);line-height:1.6;min-height:42px}
+
+.price {
+  color:var(--cyan);
+  font-size:22px;
+  font-weight:800;
+  margin:15px 0;
+}
+
+.stock {color:#80e6a5;font-size:11px;font-weight:bold;margin-bottom:10px}
+.product .btn {width:100%;margin-top:8px}
+
+.cart-area {
+  text-align:center;
+  background:#19132e;
+  border-top:1px solid var(--purple);
+  border-bottom:1px solid var(--purple);
+}
+
+#cartItems {max-width:700px;margin:20px auto;text-align:left}
+.cart-item {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:15px;
+  border-bottom:1px solid #49366a;
+}
+
+.remove {background:none;border:0;color:#ff6b8b;cursor:pointer;font-weight:bold}
+#cartTotal {color:var(--cyan);font-size:25px;font-weight:bold;margin:25px}
+
+.cart-count {
+  background:var(--pink);
+  border-radius:50%;
+  padding:4px 7px;
+  font-size:11px;
+}
+
+.contact {
+  text-align:center;
+  background:linear-gradient(135deg,#241343,#101a39);
+}
+
+.contact p {color:var(--muted);line-height:1.8;margin:20px}
+
+footer {
+  background:#090719;
+  color:#aaa;
+  text-align:center;
+  padding:30px;
+  line-height:1.9;
+}
+
+.whatsapp {
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  z-index:30;
+  background:#25d366;
+  color:white;
+  border-radius:50px;
+  padding:15px 20px;
+  font-weight:bold;
+  box-shadow:0 0 20px #25d36688;
+  text-decoration:none;
+}
+
+@media(max-width:650px) {
+  header {justify-content:center;text-align:center}
+  nav {justify-content:center;gap:13px}
+  .hero {min-height:440px;padding:55px 6%}
+  section {padding:45px 5%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="#inicio" style="text-decoration:none">
+    <div class="logo">🎮 JAVA<br><span>GAMES</span></div>
+  </a>
+
+  <nav>
+    <a href="#inicio">Início</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#produtos">Produtos</a>
+    <a href="#carrinho">Carrinho 🛒 <span id="cartCount" class="cart-count">0</span></a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <div class="hero-content">
+    <div class="tag">LEVEL UP YOUR NOSTALGIA</div>
+    <h1>JAVA <span>GAMES</span></h1>
+    <p>
+      A história dos games vive aqui!<br>
+      Consoles, jogos e acessórios que marcaram gerações.
+    </p>
+    <a href="#produtos" class="btn btn-yellow">🎮 VER PRODUTOS</a>
+    <a href="#contato" class="btn btn-cyan">FALE CONOSCO</a>
+  </div>
+</section>
+
+<section id="sobre">
+  <h2 class="section-title">NOSSA HISTÓRIA</h2>
+  <div class="about">
+    <p>
+      Bem-vindo à <strong>JAVA GAMES</strong>!
+      Somos apaixonados pela história dos videogames.
+      Aqui você encontra consoles clássicos, jogos inesquecíveis
+      e acessórios que marcaram gerações.
+    </p>
+    <br>
+    <p>
+      Uma loja criada por um colecionador para quem também
+      ama a nostalgia dos videogames antigos.
+    </p>
+  </div>
+</section>
+
+<section id="produtos">
+  <h2 class="section-title">🕹️ NOSSO ACERVO</h2>
+
+  <div class="categories">
+    <button class="category active" data-category="todos">
+      <span>🎮</span>Todos
+    </button>
+    <button class="category" data-category="console">
+      <span>🕹️</span>Consoles
+    </button>
+    <button class="category" data-category="jogo">
+      <span>👾</span>Jogos
+    </button>
+    <button class="category" data-category="acessorio">
+      <span>🎯</span>Acessórios
+    </button>
+  </div>
+
+  <div class="products" id="productList"></div>
+</section>
+
+<section class="cart-area" id="carrinho">
+  <h2 class="section-title">🛒 SEU CARRINHO</h2>
+  <div id="cartItems">Seu carrinho está vazio.</div>
+  <div id="cartTotal">Total: R$ 0,00</div>
+  <button class="btn btn-yellow" onclick="checkout()">
+    FINALIZAR PELO WHATSAPP
+  </button>
+</section>
+
+<section class="contact" id="contato">
+  <h2 class="section-title">FALE COM A GENTE!</h2>
+  <p>
+    Procura algum videogame específico?<br>
+    Quer conhecer nosso acervo?<br>
+    Entre em contato conosco!
+  </p>
+  <a class="btn btn-yellow" id="contactButton" href="#">
+    📱 CONVERSAR NO WHATSAPP
+  </a>
+</section>
+
+</main>
+
+<footer>
+  <h3>🎮 JAVA GAMES</h3>
+  <p>A história dos games vive aqui!</p>
+  <p>© 2026 JAVA GAMES - Todos os direitos reservados.</p>
+</footer>
+
+<a class="whatsapp" id="floatingWhatsApp" href="#">
+  ☎ WhatsApp
+</a>
+
+<script>
+
+// =====================================
+// CONFIGURAÇÃO DO WHATSAPP
+// =====================================
+
+// Substitua pelo seu número com DDI e DDD.
+// Exemplo: 5531999999999
+
+const WHATSAPP = "5531999999999";
+
+// =====================================
+// CATÁLOGO COM IMAGENS
+// =====================================
+
+// As fotos são ilustrativas.
+// Substitua pelos produtos reais da sua coleção.
+
+const products = [
+
+{
+ id:1,
+ name:"Console Retrô",
+ category:"console",
+ description:"Console clássico para colecionadores.",
+ price:199.90,
+ image:"https://images.unsplash.com/photo-1600080972464-8e5f35f63d08?w=900&auto=format&fit=crop&q=85"
+},
+
+{
+ id:2,
+ name:"Super Nintendo",
+ category:"console",
+ description:"Um dos consoles mais queridos de todos os tempos.",
+ price:399.90,
+ image:"https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=900&auto=format&fit=crop&q=85"
+},
+
+{
+ id:3,
+ name:"Controle Clássico",
+ category:"acessorio",
+ description:"Controle para completar sua coleção.",
+ price:79.90,
+ image:"https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=900&auto=format&fit=crop&q=85"
+},
+
+{
+ id:4,
+ name:"Coleção de Jogos",
+ category:"jogo",
+ description:"Jogos clássicos para reviver grandes aventuras.",
+ price:99.90,
+ image:"https://images.unsplash.com/photo-1614294149010-950b698f72c0?w=900&auto=format&fit=crop&q=85"
+},
+
+{
+ id:5,
+ name:"Videogame Vintage",
+ category:"console",
+ description:"Uma peça especial para sua coleção.",
+ price:249.90,
+ image:"https://images.unsplash.com/photo-1600080972464-8e5f35f63d08?w=900&auto=format&fit=crop&q=85"
+},
+
+{
+ id:6,
+ name:"Controle Gamer",
+ category:"acessorio",
+ description:"Acessório para os apaixonados por games.",
+ price:89.90,
+ image:"https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=900&auto=format&fit=crop&q=85"
+},
+
+{
+ id:7,
+ name:"Jogo Retrô",
+ category:"jogo",
+ description:"Um clássico que marcou gerações.",
+ price:59.90,
+ image:"https://images.unsplash.com/photo-1614294149010-950b698f72c0?w=900&auto=format&fit=crop&q=85"
+},
+
+{
+ id:8,
+ name:"Console Clássico",
+ category:"console",
+ description:"Nostalgia e diversão em um só equipamento.",
+ price:299.90,
+ image:"https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=900&auto=format&fit=crop&q=85"
+}
+
+];
+
+let cart = [];
+let activeCategory = "todos";
+
+function money(value) {
+ return value.toLocaleString("pt-BR", {
+  style:"currency",
+  currency:"BRL"
+ });
+}
+
+function whatsappLink(message) {
+ return "https://wa.me/" + WHATSAPP +
+ "?text=" + encodeURIComponent(message);
+}
+
+// =====================================
+// MOSTRAR PRODUTOS
+// =====================================
+
+function renderProducts() {
+
+ const container = document.getElementById("productList");
+
+ const filtered = activeCategory === "todos"
+ ? products
+ : products.filter(p => p.category === activeCategory);
+
+ container.innerHTML = filtered.map(product => `
+
+ <article class="product">
+
+  <img
+   src="${product.image}"
+   alt="${product.name}"
+   loading="lazy"
+   onerror="this.onerror=null;this.style.display='none';"
+  >
+
+  <div class="product-info">
+
+   <h3>${product.name}</h3>
+
+   <p class="description">${product.description}</p>
+
+   <div class="price">${money(product.price)}</div>
+
+   <div class="stock">● PRODUTO DEMONSTRATIVO</div>
+
+   <button class="btn"
+    onclick="addToCart(${product.id})">
+    ADICIONAR AO CARRINHO
+   </button>
+
+   <a class="btn btn-cyan"
+    href="${whatsappLink('Olá! Tenho interesse em ' + product.name)}"
+    target="_blank"
+    rel="noopener"
+    style="margin-top:10px">
+    COMPRAR AGORA
+   </a>
+
+  </div>
+ </article>
+
+ `).join("");
+
+}
+
+// =====================================
+// FILTROS
+// =====================================
+
+document.querySelectorAll(".category").forEach(button => {
+
+ button.addEventListener("click", () => {
+
+  document.querySelectorAll(".category").forEach(b =>
+   b.classList.remove("active")
+  );
+
+  button.classList.add("active");
+
+  activeCategory = button.dataset.category;
+
+  renderProducts();
+
+ });
+
+});
+
+// =====================================
+// CARRINHO
+// =====================================
+
+function addToCart(id) {
+
+ const product = products.find(p => p.id === id);
+
+ if (!product) return;
+
+ cart.push(product);
+
+ renderCart();
+
+ alert(product.name + " adicionado ao carrinho!");
+
+}
+
+function removeFromCart(index) {
+
+ cart.splice(index,1);
+
+ renderCart();
+
+}
+
+function renderCart() {
+
+ const container = document.getElementById("cartItems");
+
+ const total = cart.reduce(
+  (sum,item) => sum + item.price,0
+ );
+
+ document.getElementById("cartCount").textContent = cart.length;
+
+ if(cart.length === 0) {
+
+  container.textContent = "Seu carrinho está vazio.";
+
+ } else {
+
+  container.innerHTML = cart.map((item,index) => `
+
+   <div class="cart-item">
+
+    <div>
+     <strong>${item.name}</strong><br>
+     <small style="color:#00e5ff">${money(item.price)}</small>
+    </div>
+
+    <button class="remove"
+     onclick="removeFromCart(${index})">
+     REMOVER ✕
+    </button>
+
+   </div>
+
+  `).join("");
+
+ }
+
+ document.getElementById("cartTotal").textContent =
+ "Total: " + money(total);
+
+}
+
+// =====================================
+// FINALIZAR PEDIDO
+// =====================================
+
+function checkout() {
+
+ if(cart.length === 0) {
+  alert("Seu carrinho está vazio!");
+  return;
+ }
+
+ if(WHATSAPP === "5531999999999") {
+  alert("Configure seu número de WhatsApp antes de receber pedidos.");
+  return;
+ }
+
+ const total = cart.reduce(
+  (sum,item) => sum + item.price,0
+ );
+
+ const message =
+ "Olá! Gostaria de fazer um pedido na JAVA GAMES:\n\n" +
+
+ cart.map(item =>
+  "- " + item.name + " - " + money(item.price)
+ ).join("\n") +
+
+ "\n\nTOTAL: " + money(total) +
+
+ "\n\nGostaria de confirmar a disponibilidade!";
+
+ window.open(whatsappLink(message),"_blank");
+
+}
+
+// =====================================
+// WHATSAPP
+// =====================================
+
+const generalMessage =
+"Olá! Vim pelo site da JAVA GAMES e gostaria de conhecer os produtos.";
+
+document.getElementById("floatingWhatsApp").href =
+whatsappLink(generalMessage);
+
+document.getElementById("contactButton").href =
+whatsappLink(generalMessage);
+
+// =====================================
+// INICIALIZAÇÃO
+// =====================================
+
+renderProducts();
+renderCart();
+
+</script>
+
+</body>
+</html>
